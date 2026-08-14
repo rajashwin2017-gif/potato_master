@@ -1,9 +1,9 @@
 "use client"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion, AnimatePresence } from "motion/react"
-import { Menu, X, ArrowRight } from "lucide-react"
+import { Menu, X, ArrowRight, ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
@@ -13,38 +13,30 @@ const navLinks = [
   { href: "/pricing", label: "Pricing" },
 ]
 
+const whatWeDoItems = [
+  { emoji: "👁️", bg: "#EEF2FF", hover: "#E0E7FF", title: "Monitoring",                  body: "Live oversight across all sites",               href: "/features" },
+  { emoji: "❄️", bg: "#E0F2FE", hover: "#BAE6FD", title: "Fridge & Freezer Temps",      body: "Real-time temperature logging & alerts",        href: "/features" },
+  { emoji: "⏱️", bg: "#FEF3C7", hover: "#FDE68A", title: "Staff Clock In/Out",           body: "Accurate time tracking for every shift",         href: "/features" },
+  { emoji: "🏷️", bg: "#D1FAE5", hover: "#A7F3D0", title: "Food Labelling",               body: "Labels for packaged raw food items",             href: "/features" },
+  { emoji: "📋", bg: "#FEE2E2", hover: "#FECACA", title: "Compliance Report",            body: "Audit-ready reports at any time",                href: "/features" },
+  { emoji: "📱", bg: "#EDE9FE", hover: "#DDD6FE", title: "Customised App",               body: "Branded to your restaurant group",               href: "/features" },
+  { emoji: "🖥️", bg: "#FFEDD5", hover: "#FED7AA", title: "Centralised Dashboard",        body: "All locations in one view",                     href: "/features" },
+  { emoji: "🔔", bg: "#FCE7F3", hover: "#FBCFE8", title: "Notifications & Health Score", body: "Missed task alerts & location benchmarks",       href: "/features" },
+]
+
 const PotatoLogo = ({ size = "md" }: { size?: "sm" | "md" }) => (
   <span className={cn(
-    "rounded-xl bg-[#E02020] flex items-center justify-center shrink-0 shadow-md shadow-[#E02020]/30",
-    size === "sm" ? "w-9 h-9" : "w-12 h-12"
+    "rounded-2xl overflow-hidden shrink-0 shadow-lg shadow-[#E02020]/35",
+    size === "sm" ? "w-9 h-9" : "w-[70px] h-[70px]"
   )}>
-    <svg
-      width={size === "sm" ? 18 : 24}
-      height={size === "sm" ? 18 : 24}
-      viewBox="0 0 24 24"
-      fill="none"
-    >
-      {/* Potato body */}
-      <path d="M12 2C9.5 2 4.5 4.5 4 9.5C3.5 14.5 6 21.5 10.5 22.5C15 23.5 21 20.5 21.5 15.5C22 10 19.5 3.5 15 2.5C14 2.2 13 2 12 2Z" fill="white"/>
-      {/* Potato eyes */}
-      <ellipse cx="7.5" cy="9" rx="0.9" ry="0.6" fill="#E02020" transform="rotate(-20 7.5 9)"/>
-      <ellipse cx="7" cy="12" rx="0.9" ry="0.6" fill="#E02020" transform="rotate(-20 7 12)"/>
-      <ellipse cx="7.5" cy="15" rx="0.9" ry="0.6" fill="#E02020" transform="rotate(-20 7.5 15)"/>
-      {/* Clipboard body */}
-      <rect x="10" y="10" width="10" height="11" rx="1.5" fill="#E02020"/>
-      {/* Clipboard clip */}
-      <rect x="13" y="8" width="4.5" height="3.5" rx="1" fill="#E02020"/>
-      <circle cx="15.25" cy="9.2" r="0.85" fill="white"/>
-      {/* Checklist rows */}
-      <circle cx="12.2" cy="13.2" r="0.5" fill="white"/>
-      <rect x="13.5" y="12.75" width="5.2" height="0.85" rx="0.4" fill="white"/>
-      <circle cx="12.2" cy="15.7" r="0.5" fill="white"/>
-      <rect x="13.5" y="15.25" width="5.2" height="0.85" rx="0.4" fill="white"/>
-      <circle cx="12.2" cy="18.2" r="0.5" fill="white"/>
-      <rect x="13.5" y="17.75" width="5.2" height="0.85" rx="0.4" fill="white"/>
-      {/* Checkmark */}
-      <path d="M11 17.5L13.5 21L21 12" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img
+      src="/logo.png"
+      alt="Potato Master logo"
+      width={size === "sm" ? 36 : 70}
+      height={size === "sm" ? 36 : 70}
+      className="w-full h-full object-cover"
+    />
   </span>
 )
 
@@ -52,6 +44,8 @@ export default function Nav() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -59,38 +53,80 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  useEffect(() => { setMenuOpen(false) }, [pathname])
+  useEffect(() => {
+    setMenuOpen(false)
+    setDropdownOpen(false)
+  }, [pathname])
+
+  const openDropdown = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current)
+    setDropdownOpen(true)
+  }
+  const scheduleClose = () => {
+    closeTimer.current = setTimeout(() => setDropdownOpen(false), 120)
+  }
+
+  const isHome = pathname === "/"
+  const linkBase = cn(
+    "relative px-3.5 py-2 rounded-lg text-sm transition-colors",
+    isHome
+      ? "text-white/60 hover:text-white hover:bg-white/10"
+      : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50"
+  )
 
   return (
     <>
       <header
         className={cn(
-          "sticky top-0 z-50 transition-all duration-300",
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
           scrolled
-            ? "bg-white/90 backdrop-blur-xl border-b border-zinc-200/60 shadow-sm shadow-black/[0.04]"
-            : "bg-white border-b border-transparent"
+            ? isHome
+              ? "bg-black/20 backdrop-blur-xl border-b border-white/[0.06]"
+              : "bg-white/70 backdrop-blur-xl border-b border-zinc-200/30"
+            : "border-b border-transparent"
         )}
       >
-        <div className="max-w-6xl mx-auto px-5 h-[72px] flex items-center justify-between gap-6">
+        <div className="max-w-6xl mx-auto px-5 h-[108px] flex items-center justify-between gap-6">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 shrink-0">
+          <Link href="/" className="flex items-center gap-4 shrink-0">
             <PotatoLogo />
-            <span className="font-bold text-zinc-900 text-xl tracking-tight">
+            <span
+              className={cn(isHome ? "text-white" : "text-zinc-900")}
+              style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.5rem, 2.5vw, 2rem)", letterSpacing: "0.04em", lineHeight: 1 }}
+            >
               Potato Master
             </span>
           </Link>
 
-          {/* Desktop nav links */}
+          {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-0.5">
+            {/* What do we do? dropdown trigger */}
+            <div
+              onMouseEnter={openDropdown}
+              onMouseLeave={scheduleClose}
+            >
+              <button className={cn(linkBase, "flex items-center gap-1")}>
+                What do we do?
+                <ChevronDown
+                  size={13}
+                  className={cn("transition-transform duration-200", dropdownOpen && "rotate-180")}
+                />
+              </button>
+            </div>
+
             {navLinks.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 className={cn(
                   "relative px-3.5 py-2 rounded-lg text-sm transition-colors",
-                  pathname === href
-                    ? "text-zinc-900 font-medium bg-zinc-100"
-                    : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50"
+                  isHome
+                    ? pathname === href
+                      ? "text-white font-medium bg-white/10"
+                      : "text-white/60 hover:text-white hover:bg-white/10"
+                    : pathname === href
+                      ? "text-zinc-900 font-medium bg-zinc-100"
+                      : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50"
                 )}
               >
                 {label}
@@ -112,7 +148,12 @@ export default function Nav() {
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
-              className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition-colors"
+              className={cn(
+                "md:hidden w-9 h-9 flex items-center justify-center rounded-lg transition-colors",
+                isHome
+                  ? "text-white/70 hover:text-white hover:bg-white/10"
+                  : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100"
+              )}
             >
               <AnimatePresence mode="wait" initial={false}>
                 {menuOpen ? (
@@ -129,6 +170,47 @@ export default function Nav() {
           </div>
         </div>
       </header>
+
+      {/* What do we do? dropdown panel */}
+      <AnimatePresence>
+        {dropdownOpen && (
+          <motion.div
+            key="dropdown"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className="fixed top-[108px] left-0 right-0 z-40 hidden md:flex justify-center px-5 pt-2"
+            onMouseEnter={openDropdown}
+            onMouseLeave={scheduleClose}
+          >
+            <div className="max-w-5xl w-full bg-white rounded-2xl shadow-2xl shadow-black/[0.12] border border-zinc-100/80 p-3 grid grid-cols-4 gap-1.5">
+              {whatWeDoItems.map((item) => (
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  onClick={() => setDropdownOpen(false)}
+                  className="flex items-start gap-3 p-3.5 rounded-xl transition-all duration-150 group border border-transparent hover:border-zinc-100 hover:shadow-sm"
+                  style={{ "--item-hover": item.hover } as React.CSSProperties}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = item.hover)}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "")}
+                >
+                  <div
+                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-lg leading-none"
+                    style={{ background: item.bg }}
+                  >
+                    {item.emoji}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-semibold text-zinc-900 text-sm leading-snug mb-0.5">{item.title}</p>
+                    <p className="text-xs text-zinc-500 leading-relaxed">{item.body}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Mobile menu */}
       <AnimatePresence>
@@ -166,15 +248,40 @@ export default function Nav() {
               </div>
 
               <nav className="flex-1 p-4 overflow-y-auto">
+                {/* What do we do items in mobile */}
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-400 px-3.5 mb-2 mt-1">What do we do?</p>
+                {whatWeDoItems.map(({ href, title, emoji, bg }, i) => (
+                  <motion.div
+                    key={title}
+                    initial={{ opacity: 0, x: 16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.04, duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <Link
+                      href={href}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-zinc-700 hover:text-zinc-900 mb-0.5 transition-colors"
+                    >
+                      <span className="w-7 h-7 rounded-lg flex items-center justify-center text-base shrink-0" style={{ background: bg }}>
+                        {emoji}
+                      </span>
+                      {title}
+                    </Link>
+                  </motion.div>
+                ))}
+
+                <div className="h-px bg-zinc-100 my-3" />
+
                 {navLinks.map(({ href, label }, i) => (
                   <motion.div
                     key={href}
                     initial={{ opacity: 0, x: 16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.06, duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ delay: (i + whatWeDoItems.length) * 0.04, duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <Link
                       href={href}
+                      onClick={() => setMenuOpen(false)}
                       className={cn(
                         "flex items-center px-3.5 py-3 rounded-xl text-sm font-medium mb-1 transition-colors",
                         pathname === href
@@ -191,6 +298,7 @@ export default function Nav() {
               <div className="p-4 border-t border-zinc-100 space-y-2.5 shrink-0">
                 <Link
                   href="/book-demo"
+                  onClick={() => setMenuOpen(false)}
                   className="flex items-center justify-center gap-1.5 h-11 bg-[#E02020] hover:bg-[#B51515] text-white rounded-xl text-sm font-semibold transition-colors"
                 >
                   Book a demo

@@ -18,7 +18,7 @@ const screens = [
 ]
 
 const loop = [...screens, ...screens]
-const SPEED = 0.6 // px per frame
+const SPEED = 0.9 // px per frame
 
 export function AppShowcase() {
   const stripRef  = useRef<HTMLDivElement>(null)

@@ -10,32 +10,50 @@ const regulations = [
   {
     name: "HACCP",
     full: "Hazard Analysis & Critical Control Points",
-    body: "Every routine and log is structured around HACCP critical control points. Compliance is the default state of the platform.",
+    body: "Every routine and log maps directly to a HACCP critical control point — compliance is the platform's default state, not a setting you configure.",
   },
   {
     name: "EHO Readiness",
-    full: "Environmental Health Officer inspections",
-    body: "EHO inspections are unannounced. A live readiness score per location means the evidence is always there.",
+    full: "Environmental Health Officer Inspections",
+    body: "A live readiness score per location means your evidence is always there — even when inspectors arrive without notice.",
   },
   {
     name: "Natasha's Law",
     full: "Food Information (Amendment) Regulations 2021",
-    body: "Full allergen labelling is required for all PPDS food. Potato Master manages the matrix and prints compliant labels from any browser.",
+    body: "Full allergen labelling for all PPDS food. Potato Master manages the matrix and prints compliant labels from any browser, instantly.",
   },
   {
     name: "Food Safety Act 1990",
     full: "Core UK food safety legislation",
-    body: "Every check and temperature reading is timestamped and exportable as PDF. Due diligence built automatically.",
+    body: "Every check and temperature reading is timestamped and exportable as PDF. Due diligence built in — automatically.",
   },
 ]
 
 const always = [
-  { title: "Live compliance score per location", body: "Not a weekly report. A live score reflecting the current state of routines, temperature records, and outstanding tasks." },
-  { title: "Named completion with timestamps", body: "Every task logged with the staff member's name and exact time. A complete audit trail without manual record-keeping." },
-  { title: "PDF export for any date range", body: "Pull temperature logs, HACCP records, and routine history for any location and any period — in a format EHO inspectors can use immediately." },
-  { title: "Temperature alerts in real time", body: "Alerts fire the moment a sensor reading leaves the safe range — not at the next manual check. You have time to act before food is at risk." },
-  { title: "Allergen matrix always current", body: "Update your menu in one place and every label reflects it. No risk of printing allergen information from an outdated spreadsheet." },
-  { title: "Unannounced inspection ready", body: "Because compliance is continuous — not periodic — there is no preparation required for an EHO visit. The platform has been doing it every day." },
+  {
+    title: "Live compliance score",
+    body: "A live score per location reflecting routines, temperatures, and outstanding tasks — not a weekly report.",
+  },
+  {
+    title: "Named audit trail",
+    body: "Every task logged with the staff member's name and exact time. No manual record-keeping required.",
+  },
+  {
+    title: "One-click PDF export",
+    body: "Pull HACCP records and temperature logs for any location and date range in a format EHO inspectors accept.",
+  },
+  {
+    title: "Real-time temperature alerts",
+    body: "Alerts fire the moment a sensor leaves the safe range — giving you time to act before food is at risk.",
+  },
+  {
+    title: "Always-current allergen matrix",
+    body: "Update your menu once and every printed label reflects it. No outdated spreadsheets, no reprint errors.",
+  },
+  {
+    title: "No inspection prep needed",
+    body: "Compliance runs continuously — so there is nothing to scramble for when an EHO visit arrives unannounced.",
+  },
 ]
 
 function AlwaysGrid() {
@@ -43,7 +61,7 @@ function AlwaysGrid() {
   const isInView = useInView(ref, { once: true, amount: 0.1 })
 
   return (
-    <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
       {always.map((a, i) => (
         <motion.div
           key={a.title}
@@ -51,13 +69,13 @@ function AlwaysGrid() {
           variants={cardVariants}
           initial="hidden"
           animate={isInView ? "show" : "hidden"}
-          className="bg-white border border-zinc-100 rounded-2xl p-6 hover:shadow-md hover:shadow-black/[0.05] hover:-translate-y-0.5 transition-all duration-300"
+          className="bg-white border border-zinc-100 rounded-2xl p-7 hover:shadow-md hover:shadow-black/[0.05] hover:-translate-y-0.5 transition-all duration-300"
         >
-          <div className="w-8 h-8 rounded-lg bg-[#E02020] flex items-center justify-center mb-4">
-            <Check size={14} strokeWidth={2.5} className="text-white" />
+          <div className="w-9 h-9 rounded-xl bg-[#E02020] flex items-center justify-center mb-5">
+            <Check size={16} strokeWidth={2.5} className="text-white" />
           </div>
-          <h3 className="font-semibold text-zinc-900 mb-2 leading-snug text-sm">{a.title}</h3>
-          <p className="text-xs text-zinc-500 leading-relaxed">{a.body}</p>
+          <h3 className="font-bold text-zinc-900 mb-2 leading-snug text-base">{a.title}</h3>
+          <p className="text-sm text-zinc-500 leading-relaxed">{a.body}</p>
         </motion.div>
       ))}
     </div>
@@ -68,45 +86,49 @@ export default function CompliancePage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-white py-20 px-5 border-b border-zinc-100">
+      <section className="bg-white py-24 px-5 border-b border-zinc-100">
         <div className="max-w-3xl mx-auto text-center">
           <FadeIn>
-            <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-4">UK compliance</p>
-            <h1 className="text-4xl sm:text-5xl font-bold text-zinc-900 tracking-tight leading-tight mb-5">
+            <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-5">UK Compliance</p>
+            <h1 className="text-4xl sm:text-6xl text-zinc-900 tracking-tight leading-tight mb-6">
               Built for UK food law.
-              <br className="hidden md:block" />
-              {" "}Not adapted from elsewhere.
+              <br />Not adapted from elsewhere.
             </h1>
-            <p className="text-lg sm:text-xl text-zinc-500 leading-relaxed max-w-2xl mx-auto">
-              UK food law built in — not bolted on.
+            <p className="text-lg sm:text-xl text-zinc-500 leading-relaxed max-w-xl mx-auto mb-10">
+              HACCP, EHO readiness, Natasha&apos;s Law, and the Food Safety Act — covered natively, not bolted on.
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {["HACCP", "EHO Ready", "Natasha's Law", "Food Safety Act 1990"].map((tag) => (
+                <span key={tag} className="bg-zinc-100 text-zinc-600 text-sm font-medium px-4 py-1.5 rounded-full">
+                  {tag}
+                </span>
+              ))}
+            </div>
           </FadeIn>
         </div>
       </section>
 
       {/* Regulations */}
       <section className="bg-zinc-50 py-24 px-5">
-        <div className="max-w-5xl mx-auto">
-          <FadeIn>
+        <div className="max-w-4xl mx-auto">
+          <FadeIn className="mb-12">
             <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-3">Regulations covered</p>
-            <h2 className="text-3xl font-bold text-zinc-900 tracking-tight mb-12">
-              The rules Potato Master keeps you on the right side of.
+            <h2 className="text-3xl sm:text-4xl text-zinc-900 tracking-tight leading-snug">
+              The rules Potato Master<br />keeps you on the right side of.
             </h2>
           </FadeIn>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             {regulations.map((r, i) => (
               <FadeIn key={r.name} delay={i * 0.06}>
-                <div className="bg-white border border-zinc-100 rounded-2xl p-7 grid md:grid-cols-3 gap-6">
-                  <div>
-                    <span className="inline-block bg-[#E02020] text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
+                <div className="bg-white border border-zinc-100 rounded-2xl p-8 flex flex-col md:flex-row md:items-start gap-6">
+                  <div className="shrink-0 md:w-52">
+                    <span className="inline-block bg-[#E02020] text-white text-sm font-bold px-4 py-1.5 rounded-full mb-2">
                       {r.name}
                     </span>
-                    <p className="text-xs text-zinc-400 leading-snug mt-1">{r.full}</p>
+                    <p className="text-sm text-zinc-400 leading-snug mt-2">{r.full}</p>
                   </div>
-                  <div className="md:col-span-2">
-                    <p className="text-zinc-600 leading-relaxed text-sm">{r.body}</p>
-                  </div>
+                  <p className="text-zinc-700 leading-relaxed text-base">{r.body}</p>
                 </div>
               </FadeIn>
             ))}
@@ -119,7 +141,7 @@ export default function CompliancePage() {
         <div className="max-w-5xl mx-auto">
           <FadeIn className="mb-12">
             <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-3">Always inspection-ready</p>
-            <h2 className="text-3xl font-bold text-zinc-900 tracking-tight max-w-2xl leading-snug">
+            <h2 className="text-3xl sm:text-4xl text-zinc-900 tracking-tight leading-snug max-w-xl">
               The platform maintains compliance continuously.
             </h2>
           </FadeIn>
@@ -128,21 +150,21 @@ export default function CompliancePage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-zinc-900 py-20 px-5 text-center">
+      <section className="bg-zinc-900 py-24 px-5 text-center">
         <FadeIn>
           <div className="max-w-xl mx-auto">
-            <h2 className="text-3xl font-bold text-white mb-4 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl text-white mb-4 tracking-tight">
               See compliance in practice.
             </h2>
-            <p className="text-zinc-400 mb-8 leading-relaxed text-sm">
+            <p className="text-zinc-400 mb-8 leading-relaxed text-base">
               Walk through exactly how it works for your locations.
             </p>
             <Link
               href="/book-demo"
-              className="inline-flex items-center gap-2 bg-[#E02020] hover:bg-[#B51515] active:scale-[0.97] text-white font-semibold px-7 py-3.5 rounded-full transition-all"
+              className="inline-flex items-center gap-2 bg-[#E02020] hover:bg-[#B51515] active:scale-[0.97] text-white font-semibold px-8 py-4 rounded-full transition-all text-base"
             >
               Book a demo
-              <ArrowRight size={14} />
+              <ArrowRight size={16} />
             </Link>
           </div>
         </FadeIn>

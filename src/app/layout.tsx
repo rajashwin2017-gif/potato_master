@@ -1,8 +1,15 @@
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Bebas_Neue, Inter } from "next/font/google"
 import "./globals.css"
 import Nav from "@/components/Nav"
 import Footer from "@/components/Footer"
+
+const bebasNeue = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-bebas",
+  display: "swap",
+})
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,10 +26,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${bebasNeue.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col bg-white text-[#0A2540] antialiased">
         <Nav />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 pt-[108px]">{children}</main>
         <Footer />
       </body>
     </html>

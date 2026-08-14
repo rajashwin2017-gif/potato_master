@@ -2,6 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-inter);
+  --font-display: var(--font-bebas);
   --color-brand: #E02020;
   --color-brand-dark: #B51515;
   --color-brand-light: #F03535;
@@ -11,11 +12,8 @@
   --color-navy:    #0A2540;
   --color-red:     #E02020;
   --color-red-dark:#B51515;
-  --color-orange:  #F97316;
-  --color-bg:      #F8FAFC;
-  --shadow-sm:     0 4px 12px rgba(0,0,0,0.05);
-  --shadow-md:     0 12px 32px rgba(0,0,0,0.08);
-  --shadow-lg:     0 24px 48px rgba(0,0,0,0.12);
+  --color-charcoal:#1C1D22;
+  --color-offwhite:#F5F5F2;
 }
 
 body {
@@ -23,7 +21,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Floating animation for hero mockups */
+/* Global heading font */
+h1, h2, h3 {
+  font-family: var(--font-display, 'Bebas Neue', Arial, sans-serif);
+  text-transform: uppercase;
+}
+
+/* Floating animation */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50%       { transform: translateY(-12px); }
@@ -36,10 +40,15 @@ body {
   100% { transform: translateX(-50%); }
 }
 .animate-marquee {
-  animation: marquee-scroll 60s linear infinite;
+  animation: marquee-scroll 51s linear infinite;
 }
-.animate-marquee:hover {
-  animation-play-state: paused;
+
+/* Grain texture overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
 /* Thin scrollbar */
