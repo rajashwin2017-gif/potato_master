@@ -56,7 +56,7 @@ export default function Footer() {
             transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
             <Link
-              href="/book-demo"
+              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border border-white/25 hover:bg-white hover:text-black text-white text-sm font-semibold px-6 py-3 rounded-full transition-all duration-300"
             >
               Book a demo <ArrowRight size={13} />
@@ -99,7 +99,7 @@ export default function Footer() {
       >
         <p
           className="text-white font-display leading-[0.88] uppercase"
-          style={{ fontSize: "clamp(2.5rem, 20vw, 38rem)", letterSpacing: "-0.01em", whiteSpace: "nowrap" }}
+          style={{ fontSize: "clamp(2.5rem, 20vw, 38rem)", letterSpacing: "-0.01em", whiteSpace: "nowrap", textAlign: "center", width: "100%" }}
         >
           Potato Master
         </p>

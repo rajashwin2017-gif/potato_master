@@ -1,24 +1,17 @@
 "use client"
 
 import { useRef, useEffect, useCallback } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { FadeIn } from "@/components/FadeIn"
+import { cardHtmls } from "./appShowcaseCards"
 
-const screens = [
-  { tag: "Analytics",        headline: "See Every £ In Real Time",        img: "/screenshots/01-analytics.jpg",      accent: "#0C2040" },
-  { tag: "Multi-Location",   headline: "One App. Every Venue.",            img: "/screenshots/02-multi-location.jpg", accent: "#12184A" },
-  { tag: "Daily Operations", headline: "Start Strong. Close Right.",       img: "/screenshots/03-daily-ops.jpg",      accent: "#261500" },
-  { tag: "Team Management",  headline: "Your Team, Perfectly Organised",   img: "/screenshots/04-team.jpg",           accent: "#082820" },
-  { tag: "Payroll",          headline: "Payroll Done in Minutes",          img: "/screenshots/05-payroll.jpg",        accent: "#140F3A" },
-  { tag: "Attendance",       headline: "Track Every Hour, Effortlessly",   img: "/screenshots/06-attendance.jpg",     accent: "#091838" },
-  { tag: "Smart Scheduling", headline: "Build Rotas in Minutes",           img: "/screenshots/07-rotas.jpg",          accent: "#0E1A44" },
-  { tag: "Leave Management", headline: "Leave Requests, Sorted Instantly", img: "/screenshots/08-leave.jpg",          accent: "#1C0A30" },
-]
+const SCALE = 0.54
+const CARD_W = Math.round(430 * SCALE)  // 232
+const CARD_H = Math.round(932 * SCALE)  // 503
 
-const loop = [...screens, ...screens]
-const SPEED = 0.9 // px per frame
+const loop = [...cardHtmls, ...cardHtmls]
+const SPEED = 0.6
 
 export function AppShowcase() {
   const stripRef  = useRef<HTMLDivElement>(null)
@@ -46,7 +39,6 @@ export function AppShowcase() {
     return () => { if (rafRef.current !== undefined) cancelAnimationFrame(rafRef.current) }
   }, [tick])
 
-  // Non-passive touchmove to prevent page scroll while dragging carousel
   useEffect(() => {
     const strip = stripRef.current
     if (!strip) return
@@ -101,26 +93,31 @@ export function AppShowcase() {
 
         <div
           ref={trackRef}
-          className="flex gap-6 w-max px-4"
+          className="flex gap-5 w-max px-10 items-center"
           style={{ willChange: "transform" }}
         >
-          {loop.map((s, i) => (
-            <div key={i} className="shrink-0 w-[260px] md:w-[320px] lg:w-[400px] group">
+          {loop.map((html, i) => (
+            <div
+              key={i}
+              className="shrink-0"
+              style={{
+                width: CARD_W,
+                height: CARD_H,
+                overflow: "hidden",
+                borderRadius: 17,
+                position: "relative",
+              }}
+            >
               <div
-                className="rounded-[2.5rem] overflow-hidden ring-1 ring-white/[0.07] group-hover:ring-white/20 group-hover:scale-[1.02] transition-all duration-500 ease-out"
-                style={{ backgroundColor: s.accent, boxShadow: "0 40px 80px rgba(0,0,0,0.5)" }}
-              >
-                <Image
-                  src={s.img}
-                  alt={`${s.tag} — ${s.headline}`}
-                  width={930}
-                  height={1165}
-                  sizes="400px"
-                  className="w-full h-auto block pointer-events-none"
-                  priority={i < 4}
-                  draggable={false}
-                />
-              </div>
+                style={{
+                  width: 430,
+                  height: 932,
+                  transform: `scale(${SCALE})`,
+                  transformOrigin: "top left",
+                  pointerEvents: "none",
+                }}
+                dangerouslySetInnerHTML={{ __html: html }}
+              />
             </div>
           ))}
         </div>

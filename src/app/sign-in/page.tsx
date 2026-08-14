@@ -154,7 +154,7 @@ export default function SignInPage() {
 
         <p className="text-center text-sm text-zinc-400 mt-6">
           Don&apos;t have an account?{" "}
-          <Link href="/book-demo" className="text-[#E02020] hover:text-[#B51515] font-medium transition-colors">
+          <Link href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer" className="text-[#E02020] hover:text-[#B51515] font-medium transition-colors">
             Book a demo
           </Link>
         </p>

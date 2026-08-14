@@ -160,7 +160,7 @@ export default function CompliancePage() {
               Walk through exactly how it works for your locations.
             </p>
             <Link
-              href="/book-demo"
+              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#E02020] hover:bg-[#B51515] active:scale-[0.97] text-white font-semibold px-8 py-4 rounded-full transition-all text-base"
             >
               Book a demo

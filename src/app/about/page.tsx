@@ -200,7 +200,7 @@ export default function AboutPage() {
               A short demo tailored to your group — your locations, your workflows, no generic slide deck.
             </p>
             <Link
-              href="/book-demo"
+              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#E02020] hover:bg-[#B51515] text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-[#E02020]/30"
             >
               Book a demo <ArrowRight size={14} />

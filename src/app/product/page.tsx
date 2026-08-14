@@ -59,7 +59,7 @@ export default function ProductPage() {
               Owners get real-time visibility. Staff get a task list. Inspectors get a complete audit trail.
             </p>
             <Link
-              href="/book-demo"
+              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#E02020] hover:bg-[#B51515] active:scale-[0.97] text-white font-semibold px-7 py-3.5 rounded-full transition-all text-sm"
             >
               Book a demo
@@ -140,7 +140,7 @@ export default function ProductPage() {
               Book a short demo and we&apos;ll walk through the platform with your locations in mind.
             </p>
             <Link
-              href="/book-demo"
+              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#E02020] hover:bg-[#B51515] active:scale-[0.97] text-white font-semibold px-7 py-3.5 rounded-full transition-all"
             >
               Book a demo

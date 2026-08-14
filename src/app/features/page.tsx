@@ -219,7 +219,7 @@ export default function FeaturesPage() {
               Book a demo and we&apos;ll walk through the features that matter most to your group.
             </p>
             <Link
-              href="/book-demo"
+              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#E02020] hover:bg-[#B51515] active:scale-[0.97] text-white font-semibold px-7 py-3.5 rounded-full transition-all"
             >
               Book a demo

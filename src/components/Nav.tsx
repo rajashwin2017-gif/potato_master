@@ -137,7 +137,7 @@ export default function Nav() {
           {/* Right actions */}
           <div className="flex items-center gap-1.5 shrink-0">
             <Link
-              href="/book-demo"
+              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
               className="hidden sm:flex items-center gap-1.5 bg-[#E02020] hover:bg-[#B51515] active:scale-95 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all shadow-sm shadow-[#E02020]/25"
             >
               Book a demo
@@ -297,7 +297,7 @@ export default function Nav() {
 
               <div className="p-4 border-t border-zinc-100 space-y-2.5 shrink-0">
                 <Link
-                  href="/book-demo"
+                  href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center justify-center gap-1.5 h-11 bg-[#E02020] hover:bg-[#B51515] text-white rounded-xl text-sm font-semibold transition-colors"
                 >

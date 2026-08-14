@@ -73,16 +73,14 @@ function Grain() {
 // ── Page data ─────────────────────────────────────────────────────────────────
 
 const clients = [
-  { name: "King Wing Fried Chicken", src: "/logos/king-wing.jpg" },
-  { name: "Smash Republic", src: "/logos/smash-republic-sq.jpg" },
-  { name: "Chilo's Burgers", src: "/logos/chilos.jpg" },
-  { name: "Zia Pizza", src: "/logos/zia-pizza-sq.jpg" },
-  { name: "Curry Bowl Co.", src: "/logos/curry-bowl-sq.jpg" },
-  { name: "The Lamb on the Strand", src: "/logos/lamb.jpg" },
-  { name: "Smash Republic", src: "/logos/smash-republic.jpg" },
-  { name: "The Ship Inn", src: "/logos/ship-inn.jpg" },
-  { name: "Zia Pizza", src: "/logos/zia-pizza.jpg" },
-  { name: "Curry Bowl Co.", src: "/logos/curry-bowl.jpg" },
+  { name: "King Wing Fried Chicken", src: "/logos/king-wing.png" },
+  { name: "Smash Republic",          src: "/logos/smash-republic-sq.png" },
+  { name: "Chilo's Burgers",         src: "/logos/chilos.png" },
+  { name: "Zia Pizza",               src: "/logos/zia-pizza-sq.png" },
+  { name: "Curry Bowl Co.",          src: "/logos/curry-bowl-sq.png" },
+  { name: "The Lamb on the Strand",  src: "/logos/lamb.png" },
+  { name: "The Ship Inn",            src: "/logos/ship-inn.png" },
+  { name: "Curry Bowl Co.",          src: "/logos/curry-bowl.png" },
 ]
 
 const stats = [
@@ -184,7 +182,7 @@ export default function Home() {
             className="flex items-center justify-center gap-4 flex-wrap"
           >
             <Link
-              href="/book-demo"
+              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 bg-[#E02020] hover:bg-[#B51515] active:scale-[0.97] text-white font-bold px-8 py-4 rounded-xl transition-all text-sm tracking-widest uppercase shadow-lg shadow-[#E02020]/25"
             >
               Book a demo
@@ -201,25 +199,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Client logos marquee — off-white ── */}
-      <section className="bg-[#F5F5F2] py-12">
-        <p className="text-sm font-black tracking-[0.25em] text-zinc-800 text-center mb-8 uppercase">
-          Trusted by UK restaurants
-        </p>
+      {/* ── Client logos marquee — white ── */}
+      <section className="bg-white py-20">
+        <FadeIn>
+          <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 text-center mb-12 tracking-tight">
+            Kitchens We Keep Safe
+          </h2>
+        </FadeIn>
         <div
           className="relative overflow-hidden"
           style={{
-            maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-            WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+            maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
+            WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
           }}
         >
-          <div className="flex items-center animate-marquee w-max" style={{ gap: "48px" }}>
+          <div className="flex items-center animate-marquee w-max" style={{ gap: "96px" }}>
             {[...clients, ...clients].map((c, i) => (
               <img
                 key={i}
                 src={c.src}
                 alt={c.name}
-                className="h-[168px] w-auto shrink-0 object-contain"
+                className="h-[130px] w-auto shrink-0 object-contain brightness-0 opacity-[0.32] hover:opacity-100 hover:[filter:none] transition-all duration-300"
                 draggable={false}
               />
             ))}
@@ -422,34 +422,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── CTA — dark charcoal ── */}
-      <section className="relative bg-[#1C1D22] py-28 px-5 overflow-hidden">
-        <Grain />
-        <div className="absolute inset-0 pointer-events-none z-0" aria-hidden>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-[#E02020] opacity-[0.1] blur-[120px]" />
-        </div>
-        <FadeIn>
-          <div className="relative z-10 max-w-3xl mx-auto text-center">
-            <span className="inline-flex items-center gap-1.5 mb-8 text-xs text-white/35 border border-white/10 bg-white/5 rounded-full px-4 py-1.5 uppercase tracking-widest">
-              <Check size={11} className="text-green-400 shrink-0" />
-              No slide deck. No generic demo.
-            </span>
-            <h2 className="text-6xl sm:text-7xl lg:text-8xl text-white leading-[0.87] mb-7">
-              See it in your operation.
-            </h2>
-            <p className="text-lg text-white/35 mb-12 leading-relaxed font-normal">
-              A short demo tailored to your group — your locations, your workflows.
-            </p>
-            <Link
-              href="/book-demo"
-              className="inline-flex items-center gap-2.5 bg-[#E02020] hover:bg-[#B51515] active:scale-[0.97] text-white font-bold px-12 py-5 rounded-xl transition-all text-sm tracking-widest uppercase shadow-2xl shadow-[#E02020]/30 hover:shadow-[#E02020]/40"
-            >
-              Book a demo
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-        </FadeIn>
-      </section>
     </>
   )
 }

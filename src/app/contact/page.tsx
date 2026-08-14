@@ -63,7 +63,7 @@ export default function ContactPage() {
               <p className="text-sm text-[#0A2540]/45 mb-3">You might also be looking for:</p>
               <div className="flex flex-wrap gap-4">
                 {[
-                  ["Book a demo", "/book-demo"],
+                  ["Book a demo", "https://calendly.com/ashwinrajpro/30min"],
                   ["Product overview", "/product"],
                   ["Pricing", "/pricing"],
                 ].map(([label, href]) => (

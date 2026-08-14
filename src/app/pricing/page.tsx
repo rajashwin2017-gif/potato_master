@@ -109,7 +109,7 @@ export default function PricingPage() {
               No tiers. No upgrades. Every feature, every location, from day one.
             </p>
             <Link
-              href="/book-demo"
+              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#E02020] hover:bg-[#B51515] active:scale-[0.97] text-white font-semibold px-6 py-3 rounded-full text-sm transition-all"
             >
               Talk to us about pricing
@@ -165,7 +165,7 @@ export default function PricingPage() {
               Book a short call. We&apos;ll talk through your locations and give you straightforward pricing.
             </p>
             <Link
-              href="/book-demo"
+              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#E02020] hover:bg-[#B51515] active:scale-[0.97] text-white font-semibold px-7 py-3.5 rounded-full transition-all"
             >
               Book a demo
