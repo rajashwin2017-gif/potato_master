@@ -21,10 +21,10 @@ const columns: { status: Status; label: string; colour: string; icon: typeof Che
     items: [
       { title: "BLE temperature sensor integration", description: "Continuous fridge and freezer monitoring via Bluetooth Low Energy sensors, with threshold alerts pushed to site managers.", tag: "Hardware" },
       { title: "Digital HACCP records", description: "Replace paper temperature logs with auto-populated, timestamped digital records that are audit-ready by default.", tag: "Compliance" },
-      { title: "Multi-site dashboard", description: "Single-screen compliance overview across all locations — red/amber/green status per site, live and historical.", tag: "Visibility" },
+      { title: "Multi-site dashboard", description: "Single-screen compliance overview across all locations - red/amber/green status per site, live and historical.", tag: "Visibility" },
       { title: "EHO inspection audit trail", description: "Export a complete, time-stamped compliance history for any site in PDF format, ready for an EHO inspection.", tag: "Compliance" },
       { title: "Allergen matrix builder", description: "Build and publish allergen matrices for every menu item, with version history and Natasha's Law labelling support.", tag: "Allergens" },
-      { title: "Staff training records", description: "Log and track food hygiene training certificates per staff member, per site — with expiry reminders.", tag: "Operations" },
+      { title: "Staff training records", description: "Log and track food hygiene training certificates per staff member, per site - with expiry reminders.", tag: "Operations" },
     ],
   },
   {
@@ -33,7 +33,7 @@ const columns: { status: Status; label: string; colour: string; icon: typeof Che
     colour: "text-[#E02020]",
     icon: Loader2,
     items: [
-      { title: "Label printer integration", description: "Direct integration with Zebra and Brother label printers — print prep labels with allergens, use-by dates, and lot codes straight from the platform.", tag: "Hardware" },
+      { title: "Label printer integration", description: "Direct integration with Zebra and Brother label printers - print prep labels with allergens, use-by dates, and lot codes straight from the platform.", tag: "Hardware" },
       { title: "Corrective action workflows", description: "When a temperature breach or missed check is flagged, guide site managers through the documented corrective action process automatically.", tag: "Compliance" },
       { title: "Supplier document management", description: "Store and track supplier food safety certificates, with expiry alerts and audit-trail linkage.", tag: "Operations" },
       { title: "Mobile app (iOS + Android)", description: "Native app for site managers to complete checklists, log temperatures, and see compliance status without needing desktop access.", tag: "Mobile" },
@@ -46,7 +46,7 @@ const columns: { status: Status; label: string; colour: string; icon: typeof Che
     icon: Clock,
     items: [
       { title: "API access", description: "Programmatic access to compliance data for integration with your existing POS, HR, and operations tooling.", tag: "Developer" },
-      { title: "AI-assisted HACCP plan generation", description: "Generate a site-specific HACCP plan from your menu and kitchen layout — reviewed by the team before publication.", tag: "AI" },
+      { title: "AI-assisted HACCP plan generation", description: "Generate a site-specific HACCP plan from your menu and kitchen layout - reviewed by the team before publication.", tag: "AI" },
       { title: "Food safety culture surveys", description: "Pulse surveys for kitchen staff, benchmarked against industry data and tied to your compliance score.", tag: "Culture" },
       { title: "Scheduled EHO readiness reports", description: "Weekly automated report sent to ops managers showing each site's EHO readiness score and outstanding actions.", tag: "Reporting" },
     ],
@@ -69,7 +69,7 @@ export default function ProductRoadmapPage() {
           <FadeIn>
             <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-4">Product Roadmap</p>
             <h1 className="text-4xl sm:text-5xl font-bold text-[#0A2540] tracking-tight leading-tight mb-5">
-              What we&apos;re building — and when.
+              What we&apos;re building - and when.
             </h1>
             <p className="text-[#0A2540]/60 leading-relaxed max-w-xl mx-auto text-base">
               We build in public. Shipped, in progress, and coming next.

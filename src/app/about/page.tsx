@@ -36,7 +36,7 @@ const values = [
   { icon: Zap, title: "Always inspection-ready", body: "Compliance is a continuous state of the platform, not a pre-inspection exercise." },
   { icon: Eye, title: "Visibility without presence", body: "Know the state of every kitchen without being in any of them." },
   { icon: Cpu, title: "Hardware first", body: "BLE sensors and label printers are core product, not integrations bolted on." },
-  { icon: Globe, title: "UK-compliance depth", body: "Built around HACCP, EHO workflows, and Natasha's Law — not a generic task runner." },
+  { icon: Globe, title: "UK-compliance depth", body: "Built around HACCP, EHO workflows, and Natasha's Law - not a generic task runner." },
 ]
 
 const faqs = [
@@ -46,11 +46,11 @@ const faqs = [
   },
   {
     q: "Who is this built for?",
-    a: "UK multi-site restaurant groups — owners and ops managers who need real-time compliance visibility without enterprise complexity.",
+    a: "UK multi-site restaurant groups - owners and ops managers who need real-time compliance visibility without enterprise complexity.",
   },
   {
     q: "Are you UK-only?",
-    a: "Yes, deliberately. UK food law has specific requirements — HACCP, EHO, Natasha's Law — that we're built for, not adapted from elsewhere.",
+    a: "Yes, deliberately. UK food law has specific requirements - HACCP, EHO, Natasha's Law - that we're built for, not adapted from elsewhere.",
   },
 ]
 
@@ -96,10 +96,10 @@ export default function AboutPage() {
               We ran restaurants. We hated the paperwork. So we fixed it.
             </h2>
             <div className="space-y-4 text-[#0A2540]/60 leading-relaxed text-sm">
-              <p>Running a UK restaurant group meant disproportionate time on compliance — and still not being confident you were actually compliant.</p>
+              <p>Running a UK restaurant group meant disproportionate time on compliance - and still not being confident you were actually compliant.</p>
               <p>Temperature logs filled from memory. Allergen matrices in spreadsheets nobody maintained. EHO prep was a frantic week of digging out records.</p>
               <p>We found generic task tools with compliance labels, or enterprise systems built for manufacturers. Nothing for the 10–50 location restaurant group.</p>
-              <p>So we built Potato Master — from scratch, around UK food law and real restaurant workflows.</p>
+              <p>So we built Potato Master - from scratch, around UK food law and real restaurant workflows.</p>
             </div>
           </FadeIn>
 
@@ -122,13 +122,13 @@ export default function AboutPage() {
           {[
             {
               tag: "Mission",
-              headline: "Make UK food businesses continuously inspection-ready — not just on the day someone remembers to check.",
-              body: "Compliance should be the permanent, automatic state of every kitchen — not a periodic event.",
+              headline: "Make UK food businesses continuously inspection-ready - not just on the day someone remembers to check.",
+              body: "Compliance should be the permanent, automatic state of every kitchen - not a periodic event.",
             },
             {
               tag: "Vision",
               headline: "A UK food industry where no business fails an EHO inspection for a problem that software could have prevented.",
-              body: "Most failures aren't wilful — they're the result of manual limits. Remove those limits and the failures go with them.",
+              body: "Most failures aren't wilful - they're the result of manual limits. Remove those limits and the failures go with them.",
             },
           ].map((card, i) => (
             <FadeIn key={card.tag} delay={i * 0.08}>
@@ -197,7 +197,7 @@ export default function AboutPage() {
           <div className="max-w-xl mx-auto">
             <h2 className="text-3xl font-bold text-white mb-4 tracking-tight">Come and see what we&apos;ve built.</h2>
             <p className="text-white/55 mb-8 leading-relaxed text-sm">
-              A short demo tailored to your group — your locations, your workflows, no generic slide deck.
+              A short demo tailored to your group - your locations, your workflows, no generic slide deck.
             </p>
             <Link
               href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"

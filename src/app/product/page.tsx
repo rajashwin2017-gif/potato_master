@@ -7,17 +7,17 @@ import { FadeIn } from "@/components/FadeIn"
 const pillars = [
   {
     title: "Real-time visibility across every site",
-    body: "Every location's live score, alerts, and status in one view. Know the state of every kitchen without being there.",
+    body: "Multi-site restaurant management software that gives you every location's live compliance score, alerts, and routine status in one view - without being on-site.",
     detail: ["Per-site compliance scores", "Live temperature alerts", "Routine completion tracking", "Named staff activity log"],
   },
   {
     title: "Hardware that's part of the product",
-    body: "Sensors log temperatures automatically. Label printers produce allergen-compliant labels from any browser — no app, no failures.",
-    detail: ["Inkbird BLE temperature sensors", "Bluetooth label printers", "Automatic logging — no manual entry", "Works on any shared browser"],
+    body: "Sensors log temperatures automatically. Label printers produce allergen-compliant labels from any browser - no app, no failures.",
+    detail: ["Inkbird BLE temperature sensors", "Bluetooth label printers", "Automatic logging - no manual entry", "Works on any shared browser"],
   },
   {
     title: "UK compliance depth, built in",
-    body: "HACCP workflows, allergen matrix, EHO scoring, and PDF export — built around actual UK requirements.",
+    body: "HACCP workflows, allergen matrix, EHO scoring, and PDF export - built around actual UK requirements.",
     detail: ["HACCP critical control points", "Allergen matrix (Natasha's Law)", "EHO readiness score", "PDF export for inspections"],
   },
   {
@@ -30,7 +30,7 @@ const pillars = [
 const users = [
   {
     role: "Group owners & directors",
-    desc: "Open the dashboard remotely to see the live state of all locations. Compliance scores, temperature alerts, missed routines — without being on-site.",
+    desc: "Open the dashboard remotely to see the live state of all locations. Compliance scores, temperature alerts, missed routines - without being on-site.",
   },
   {
     role: "Operations managers",
@@ -56,7 +56,7 @@ export default function ProductPage() {
               {" "}Always compliant.
             </h1>
             <p className="text-lg sm:text-xl text-zinc-500 leading-relaxed max-w-2xl mx-auto mb-8">
-              Owners get real-time visibility. Staff get a task list. Inspectors get a complete audit trail.
+              Restaurant food safety management software for UK multi-site groups - owners get real-time visibility, staff get a task list, inspectors get a complete audit trail.
             </p>
             <Link
               href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"

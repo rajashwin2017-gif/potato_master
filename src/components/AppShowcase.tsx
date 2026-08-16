@@ -63,17 +63,17 @@ export function AppShowcase() {
   const endDrag = () => { dragging.current = false }
 
   return (
-    <section className="bg-[#060F20] py-20 overflow-hidden">
+    <section className="bg-white py-20 overflow-hidden">
 
       {/* Header */}
       <FadeIn className="px-5 text-center mb-14">
         <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-4">The Platform</p>
-        <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight mb-4">
+        <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 tracking-tight leading-tight mb-4">
           Every tool your group needs.
           <br className="hidden sm:block" /> One app.
         </h2>
-        <p className="text-white/45 text-sm max-w-md mx-auto leading-relaxed">
-          Analytics, operations, staff scheduling, payroll, and food safety — all from a pocket-sized command centre.
+        <p className="text-zinc-500 text-sm max-w-md mx-auto leading-relaxed">
+          Analytics, operations, staff scheduling, payroll, and food safety - all from a pocket-sized command centre.
         </p>
       </FadeIn>
 
@@ -88,8 +88,8 @@ export function AppShowcase() {
         onTouchStart={(e) => startDrag(e.touches[0].clientX)}
         onTouchEnd={endDrag}
       >
-        <div className="absolute left-0 top-0 bottom-0 w-28 bg-gradient-to-r from-[#060F20] to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-28 bg-gradient-to-l from-[#060F20] to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-28 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-28 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
         <div
           ref={trackRef}
@@ -127,7 +127,7 @@ export function AppShowcase() {
       <FadeIn className="px-5 text-center mt-12">
         <Link
           href="/features"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-white/45 hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-zinc-700 transition-colors"
         >
           Explore all features <ArrowRight size={13} />
         </Link>

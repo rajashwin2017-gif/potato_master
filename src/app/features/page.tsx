@@ -10,13 +10,13 @@ const highlights = [
   {
     icon: Thermometer,
     title: "Live temperature monitoring",
-    body: "Sensors log every fridge and freezer automatically. Alerts fire the moment a unit drifts out of range.",
+    body: "Automated temperature monitoring for restaurants - sensors log every fridge and freezer reading automatically. Alerts fire the moment a unit drifts out of range.",
     video: "/videos/kitchen-02.mp4",
   },
   {
     icon: ClipboardCheck,
     title: "HACCP routines & logs",
-    body: "Opening checks, delivery logs, calibration — all timestamped with named staff.",
+    body: "Digital food safety checklists for opening checks, delivery logs, and calibration - every task timestamped with the staff member's name.",
     video: "/videos/kitchen-01.mp4",
   },
   {
@@ -45,7 +45,7 @@ const sections = [
     items: [
       {
         title: "Inkbird BLE temperature monitoring",
-        body: "Sensors log fridge and freezer readings automatically. Alerts fire the moment a unit drifts out of range.",
+        body: "Automated temperature monitoring for restaurants - sensors log fridge and freezer readings continuously. Alerts fire the moment a unit drifts out of range.",
         tags: ["BLE sensors", "Auto alerts", "24/7 logging"],
       },
       {
@@ -60,7 +60,7 @@ const sections = [
     items: [
       {
         title: "HACCP routines",
-        body: "Opening routines, delivery checks, calibration records — completed by PIN. Every task generates a timestamped, named record.",
+        body: "Digital food safety checklists for opening routines, delivery checks, and calibration records - completed by PIN. Every task generates a timestamped, named record.",
         tags: ["Named completion", "Timestamps", "Template library"],
       },
       {
@@ -79,8 +79,8 @@ const sections = [
     category: "Allergen Management",
     items: [
       {
-        title: "Allergen matrix",
-        body: "Map every dish to all 14 allergens. Updates sync instantly to label printing.",
+        title: "Allergen labelling software",
+        body: "Map every dish to all 14 allergens. Updates sync instantly to label printing - full Natasha's Law compliance software built in.",
         tags: ["14 allergens", "Live sync", "Natasha's Law"],
       },
     ],
@@ -164,7 +164,7 @@ export default function FeaturesPage() {
               Built for how UK restaurant groups actually operate.
             </h1>
             <p className="text-lg sm:text-xl text-zinc-500 leading-relaxed">
-              Built for UK compliance gaps. Not competitor checklists.
+              HACCP compliance software, automated temperature monitoring, digital food safety checklists, and allergen labelling software - everything a UK multi-site group needs, in one platform.
             </p>
           </FadeIn>
         </div>

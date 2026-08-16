@@ -66,12 +66,9 @@ export default function Nav() {
     closeTimer.current = setTimeout(() => setDropdownOpen(false), 120)
   }
 
-  const isHome = pathname === "/"
   const linkBase = cn(
     "relative px-3.5 py-2 rounded-lg text-sm transition-colors",
-    isHome
-      ? "text-white/60 hover:text-white hover:bg-white/10"
-      : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50"
+    "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50"
   )
 
   return (
@@ -80,9 +77,7 @@ export default function Nav() {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
           scrolled
-            ? isHome
-              ? "bg-black/20 backdrop-blur-xl border-b border-white/[0.06]"
-              : "bg-white/70 backdrop-blur-xl border-b border-zinc-200/30"
+            ? "bg-white/70 backdrop-blur-xl border-b border-zinc-200/30"
             : "border-b border-transparent"
         )}
       >
@@ -91,7 +86,7 @@ export default function Nav() {
           <Link href="/" className="flex items-center gap-4 shrink-0">
             <PotatoLogo />
             <span
-              className={cn(isHome ? "text-white" : "text-zinc-900")}
+              className="text-zinc-900"
               style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.5rem, 2.5vw, 2rem)", letterSpacing: "0.04em", lineHeight: 1 }}
             >
               Potato Master
@@ -120,13 +115,9 @@ export default function Nav() {
                 href={href}
                 className={cn(
                   "relative px-3.5 py-2 rounded-lg text-sm transition-colors",
-                  isHome
-                    ? pathname === href
-                      ? "text-white font-medium bg-white/10"
-                      : "text-white/60 hover:text-white hover:bg-white/10"
-                    : pathname === href
-                      ? "text-zinc-900 font-medium bg-zinc-100"
-                      : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50"
+                  pathname === href
+                    ? "text-zinc-900 font-medium bg-zinc-100"
+                    : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50"
                 )}
               >
                 {label}
@@ -148,12 +139,7 @@ export default function Nav() {
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
-              className={cn(
-                "md:hidden w-9 h-9 flex items-center justify-center rounded-lg transition-colors",
-                isHome
-                  ? "text-white/70 hover:text-white hover:bg-white/10"
-                  : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100"
-              )}
+              className="md:hidden w-9 h-9 flex items-center justify-center rounded-lg transition-colors text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {menuOpen ? (

@@ -10,12 +10,12 @@ const regulations = [
   {
     name: "HACCP",
     full: "Hazard Analysis & Critical Control Points",
-    body: "Every routine and log maps directly to a HACCP critical control point — compliance is the platform's default state, not a setting you configure.",
+    body: "Potato Master is HACCP compliance software at its core. Every routine and log maps directly to a critical control point - compliance is the platform's default state, not a setting you configure.",
   },
   {
     name: "EHO Readiness",
     full: "Environmental Health Officer Inspections",
-    body: "A live readiness score per location means your evidence is always there — even when inspectors arrive without notice.",
+    body: "A live readiness score per location means your evidence is always there - even when inspectors arrive without notice.",
   },
   {
     name: "Natasha's Law",
@@ -25,14 +25,14 @@ const regulations = [
   {
     name: "Food Safety Act 1990",
     full: "Core UK food safety legislation",
-    body: "Every check and temperature reading is timestamped and exportable as PDF. Due diligence built in — automatically.",
+    body: "Every check and temperature reading is timestamped and exportable as PDF. Due diligence built in - automatically.",
   },
 ]
 
 const always = [
   {
     title: "Live compliance score",
-    body: "A live score per location reflecting routines, temperatures, and outstanding tasks — not a weekly report.",
+    body: "A live score per location reflecting routines, temperatures, and outstanding tasks - not a weekly report.",
   },
   {
     title: "Named audit trail",
@@ -44,7 +44,7 @@ const always = [
   },
   {
     title: "Real-time temperature alerts",
-    body: "Alerts fire the moment a sensor leaves the safe range — giving you time to act before food is at risk.",
+    body: "Alerts fire the moment a sensor leaves the safe range - giving you time to act before food is at risk.",
   },
   {
     title: "Always-current allergen matrix",
@@ -52,7 +52,7 @@ const always = [
   },
   {
     title: "No inspection prep needed",
-    body: "Compliance runs continuously — so there is nothing to scramble for when an EHO visit arrives unannounced.",
+    body: "Compliance runs continuously - so there is nothing to scramble for when an EHO visit arrives unannounced.",
   },
 ]
 
@@ -95,7 +95,7 @@ export default function CompliancePage() {
               <br />Not adapted from elsewhere.
             </h1>
             <p className="text-lg sm:text-xl text-zinc-500 leading-relaxed max-w-xl mx-auto mb-10">
-              HACCP, EHO readiness, Natasha&apos;s Law, and the Food Safety Act — covered natively, not bolted on.
+              Restaurant compliance software UK food businesses trust - HACCP, EHO readiness, Natasha&apos;s Law, and the Food Safety Act covered natively. Food safety management software built for multi-site groups, not adapted from generic tools.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               {["HACCP", "EHO Ready", "Natasha's Law", "Food Safety Act 1990"].map((tag) => (

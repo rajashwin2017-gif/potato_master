@@ -12,7 +12,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "haccp-digital-transformation",
     title: "HACCP in the Digital Age: Why Paper Logs Are Putting Your Business at Risk",
-    excerpt: "Manual temperature checks and paper-based HACCP records leave too much room for human error. Here's what a food safety audit really looks like — and why going digital changes everything for multi-site groups.",
+    excerpt: "Manual temperature checks and paper-based HACCP records leave too much room for human error. Here's what a food safety audit really looks like - and why going digital changes everything for multi-site groups.",
     category: "Compliance",
     readTime: "6 min read",
     date: "2 Aug 2026",
@@ -29,7 +29,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "what-eho-inspectors-look-for",
     title: "What EHO Inspectors Actually Look For (And How to Be Ready Every Time)",
-    excerpt: "EHO inspections are unannounced, and the consequences of a poor result last years. Here's exactly what triggers a closer look — and what keeps inspectors satisfied.",
+    excerpt: "EHO inspections are unannounced, and the consequences of a poor result last years. Here's exactly what triggers a closer look - and what keeps inspectors satisfied.",
     category: "Compliance",
     readTime: "8 min read",
     date: "21 Jul 2026",
@@ -45,7 +45,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "multi-site-compliance-challenges",
     title: "The 5 Compliance Challenges Every Multi-Site Group Faces (And One Root Cause)",
-    excerpt: "Different standards at different sites. Missing records. High staff turnover. Poor visibility. EHO anxiety. Multi-site restaurant groups share the same problems — and they almost always trace back to one cause.",
+    excerpt: "Different standards at different sites. Missing records. High staff turnover. Poor visibility. EHO anxiety. Multi-site restaurant groups share the same problems - and they almost always trace back to one cause.",
     category: "Operations",
     readTime: "5 min read",
     date: "7 Jul 2026",

@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "motion/react"
 import { ArrowRight, Check } from "lucide-react"
 
 const expects = [
-  { title: "30 minutes, tailored to you", body: "We walk through the platform using your locations and workflows — not a generic slide deck." },
+  { title: "30 minutes, tailored to you", body: "We walk through the platform using your locations and workflows - not a generic slide deck." },
   { title: "No sales pressure", body: "If Potato Master isn't the right fit, we'll say so. We'd rather you know early." },
   { title: "Real answers on pricing", body: "We'll give you straightforward numbers for your group size during the call." },
 ]

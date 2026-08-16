@@ -21,6 +21,45 @@ function LineReveal({ children, delay = 0 }: { children: React.ReactNode; delay?
   )
 }
 
+function WordmarkReveal() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.1 })
+  const style: React.CSSProperties = {
+    fontSize: "clamp(2.5rem, 20vw, 38rem)",
+    letterSpacing: "-0.01em",
+    whiteSpace: "nowrap",
+    textAlign: "center",
+    width: "100%",
+  }
+  return (
+    <div ref={ref} style={{ width: "100%", overflow: "hidden" }}>
+      <p className="text-white font-display leading-[0.88] uppercase" style={style}>
+        <span style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom" }}>
+          <motion.span
+            style={{ display: "inline-block" }}
+            initial={{ y: "110%" }}
+            animate={inView ? { y: 0 } : {}}
+            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            Potato
+          </motion.span>
+        </span>
+        {" "}
+        <span style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom" }}>
+          <motion.span
+            style={{ display: "inline-block" }}
+            initial={{ y: "110%" }}
+            animate={inView ? { y: 0 } : {}}
+            transition={{ duration: 1.5, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          >
+            Master
+          </motion.span>
+        </span>
+      </p>
+    </div>
+  )
+}
+
 const navLinks = [
   { href: "/product",  label: "Product" },
   { href: "/features", label: "Features" },
@@ -89,21 +128,8 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Full-width wordmark — sized to fit within viewport */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        style={{ width: "100%", overflow: "hidden" }}
-      >
-        <p
-          className="text-white font-display leading-[0.88] uppercase"
-          style={{ fontSize: "clamp(2.5rem, 20vw, 38rem)", letterSpacing: "-0.01em", whiteSpace: "nowrap", textAlign: "center", width: "100%" }}
-        >
-          Potato Master
-        </p>
-      </motion.div>
+      {/* Full-width wordmark - word-by-word reveal */}
+      <WordmarkReveal />
 
       {/* Bottom bar */}
       <div className="border-t border-white/[0.07] px-6 sm:px-12 py-4 mt-2 flex flex-col sm:flex-row items-center justify-between gap-2">

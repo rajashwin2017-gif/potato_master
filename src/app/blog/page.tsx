@@ -153,7 +153,7 @@ export default function BlogPage() {
             <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-4">Newsletter</p>
             <h2 className="text-2xl font-bold text-white tracking-tight mb-3">Stay ahead of UK food law changes.</h2>
             <p className="text-white/50 text-sm mb-7 leading-relaxed">
-              New articles, regulatory updates, and product news — in your inbox. No spam, unsubscribe any time.
+              New articles, regulatory updates, and product news - in your inbox. No spam, unsubscribe any time.
             </p>
 
             {subDone ? (
