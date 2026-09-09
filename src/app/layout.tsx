@@ -34,14 +34,14 @@ export const metadata: Metadata = {
     description:
       "Real-time food safety compliance software for UK multi-site restaurant groups. Manage HACCP checks, temperatures, allergens, and EHO readiness in one platform.",
     url: "https://potatopos.com",
-    images: [{ url: "/logo.png", width: 512, height: 512, alt: "Potato Master logo" }],
+    images: [{ url: "/logo.webp", width: 512, height: 512, alt: "Potato Master logo" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Food Safety Compliance Software UK | Potato Master",
     description:
       "Real-time food safety compliance for UK multi-site restaurant groups. HACCP, temperature monitoring, allergen labels, and EHO readiness in one platform.",
-    images: ["/logo.png"],
+    images: ["/logo.webp"],
   },
 }
 
@@ -53,7 +53,7 @@ const jsonLd = {
       "@id": "https://potatopos.com/#organization",
       name: "Potato Master",
       url: "https://potatopos.com",
-      logo: "https://potatopos.com/logo.png",
+      logo: "https://potatopos.com/logo.webp",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",

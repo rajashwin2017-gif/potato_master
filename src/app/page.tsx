@@ -62,14 +62,14 @@ function FadeIn({
 // ── Page data ─────────────────────────────────────────────────────────────────
 
 const clients = [
-  { name: "King Wing Fried Chicken", src: "/logos/king-wing.png" },
-  { name: "Smash Republic",          src: "/logos/smash-republic-sq.png" },
-  { name: "Chilo's Burgers",         src: "/logos/chilos.png" },
-  { name: "Zia Pizza",               src: "/logos/zia-pizza-sq.png" },
-  { name: "Curry Bowl Co.",          src: "/logos/curry-bowl-sq.png" },
-  { name: "The Lamb on the Strand",  src: "/logos/lamb.png" },
-  { name: "The Ship Inn",            src: "/logos/ship-inn.png" },
-  { name: "Curry Bowl Co.",          src: "/logos/curry-bowl.png" },
+  { name: "King Wing Fried Chicken", src: "/logos/king-wing.webp" },
+  { name: "Smash Republic",          src: "/logos/smash-republic-sq.webp" },
+  { name: "Chilo's Burgers",         src: "/logos/chilos.webp" },
+  { name: "Zia Pizza",               src: "/logos/zia-pizza-sq.webp" },
+  { name: "Curry Bowl Co.",          src: "/logos/curry-bowl-sq.webp" },
+  { name: "The Lamb on the Strand",  src: "/logos/lamb.webp" },
+  { name: "The Ship Inn",            src: "/logos/ship-inn.webp" },
+  { name: "Curry Bowl Co.",          src: "/logos/curry-bowl.webp" },
 ]
 
 const stats = [
@@ -167,7 +167,7 @@ export default function Home() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/home-image.png"
+              src="/home-image.webp"
               alt="Kitchen manager using Potato Master on a touchscreen terminal"
               className="w-full rounded-3xl"
             />

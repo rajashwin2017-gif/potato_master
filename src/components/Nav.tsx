@@ -31,7 +31,7 @@ const PotatoLogo = ({ size = "md" }: { size?: "sm" | "md" }) => (
   )}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img
-      src="/logo.png"
+      src="/logo.webp"
       alt="Potato Master logo"
       width={size === "sm" ? 36 : 70}
       height={size === "sm" ? 36 : 70}
