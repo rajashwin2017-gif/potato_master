@@ -1,9 +1,6 @@
 "use client"
 
 import { useRef, useEffect, useCallback } from "react"
-import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { FadeIn } from "@/components/FadeIn"
 import { cardHtmls } from "./appShowcaseCards"
 
 const SCALE = 0.54
@@ -65,17 +62,9 @@ export function AppShowcase() {
   return (
     <section className="bg-white py-20 overflow-hidden">
 
-      {/* Header */}
-      <FadeIn className="px-5 text-center mb-14">
-        <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-4">The Platform</p>
-        <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 tracking-tight leading-tight mb-4">
-          Every tool your group needs.
-          <br className="hidden sm:block" /> One app.
-        </h2>
-        <p className="text-zinc-500 text-sm max-w-md mx-auto leading-relaxed">
-          Analytics, operations, staff scheduling, payroll, and food safety - all from a pocket-sized command centre.
-        </p>
-      </FadeIn>
+      <h2 className="px-5 mb-12 text-center text-4xl sm:text-5xl font-extrabold text-zinc-900 tracking-tight">
+        Run it all from your phone.
+      </h2>
 
       {/* Draggable marquee strip */}
       <div
@@ -122,16 +111,6 @@ export function AppShowcase() {
           ))}
         </div>
       </div>
-
-      {/* CTA */}
-      <FadeIn className="px-5 text-center mt-12">
-        <Link
-          href="/features"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-zinc-700 transition-colors"
-        >
-          Explore all features <ArrowRight size={13} />
-        </Link>
-      </FadeIn>
 
     </section>
   )

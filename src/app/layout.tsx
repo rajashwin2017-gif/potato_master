@@ -1,20 +1,12 @@
 import type { Metadata } from "next"
-import { Bebas_Neue, Inter } from "next/font/google"
+import { Bricolage_Grotesque } from "next/font/google"
 import "./globals.css"
 import Nav from "@/components/Nav"
 import Footer from "@/components/Footer"
 
-const bebasNeue = Bebas_Neue({
-  weight: "400",
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-bebas",
-  display: "swap",
-})
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-brand",
   display: "swap",
 })
 
@@ -74,7 +66,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bebasNeue.variable} ${inter.variable}`}>
+    <html lang="en" className={bricolage.variable}>
       <head>
         <script
           type="application/ld+json"
@@ -83,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen flex flex-col bg-white text-[#0A2540] antialiased">
         <Nav />
-        <main className="flex-1 pt-[108px]">{children}</main>
+        <main className="flex-1 pt-20">{children}</main>
         <Footer />
       </body>
     </html>

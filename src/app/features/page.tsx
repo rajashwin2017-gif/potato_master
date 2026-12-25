@@ -5,6 +5,7 @@ import { motion, useInView } from "motion/react"
 import { ArrowRight, Thermometer, ClipboardCheck, LayoutGrid, UserCheck, Printer } from "lucide-react"
 import { useRef } from "react"
 import { FadeIn, cardVariants } from "@/components/FadeIn"
+import { ViewportVideo } from "@/components/ViewportVideo"
 
 const highlights = [
   {
@@ -177,7 +178,7 @@ export default function FeaturesPage() {
             <FadeIn key={title} delay={i * 0.05}>
               <div className="grid md:grid-cols-2 items-stretch bg-white border border-zinc-100 rounded-2xl overflow-hidden shadow-sm shadow-black/[0.03]">
                 <div className={`aspect-video md:aspect-auto ${i % 2 === 1 ? "md:order-2" : ""}`}>
-                  <video src={video} autoPlay muted loop playsInline className="w-full h-full object-cover" />
+                  <ViewportVideo src={video} label={title} className="w-full h-full object-cover" />
                 </div>
                 <div className={`flex flex-col justify-center p-8 md:p-12 ${i % 2 === 1 ? "md:order-1" : ""}`}>
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-50 to-orange-100/60 text-[#E02020] flex items-center justify-center mb-5 shadow-sm shadow-[#E02020]/10">

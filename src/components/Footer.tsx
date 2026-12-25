@@ -76,7 +76,7 @@ export default function Footer() {
         <div
           className="text-white leading-[1.05] mb-5"
           style={{
-            fontFamily: "var(--font-inter)",
+            fontFamily: "var(--font-brand)",
             fontWeight: 500,
             fontSize: "clamp(1.8rem, 4.5vw, 4rem)",
           }}
@@ -98,13 +98,7 @@ export default function Footer() {
               href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border border-white/25 hover:bg-white hover:text-black text-white text-sm font-semibold px-6 py-3 rounded-full transition-all duration-300"
             >
-              Book a demo <ArrowRight size={13} />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 border border-white/10 hover:border-white/30 text-white/40 hover:text-white/80 text-sm font-semibold px-6 py-3 rounded-full transition-all duration-300"
-            >
-              Contact us <span className="ml-0.5">@</span>
+              Book a 30-minute demo <ArrowRight size={13} />
             </Link>
           </motion.div>
 

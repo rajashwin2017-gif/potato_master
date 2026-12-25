@@ -4,13 +4,6 @@ import Link from "next/link"
 import { ArrowRight, Zap, Eye, Cpu, Globe } from "lucide-react"
 import { FadeIn } from "@/components/FadeIn"
 
-const stats = [
-  { value: "150+", label: "Active locations" },
-  { value: "94%", label: "Compliance uplift" },
-  { value: "0", label: "Failed EHO inspections" },
-  { value: "3 hrs", label: "Admin saved per site/day" },
-]
-
 const team = [
   {
     initials: "AJ",
@@ -70,20 +63,6 @@ export default function AboutPage() {
               UK restaurants managed compliance with clipboards. Inspections were events to survive. We built the fix.
             </p>
           </FadeIn>
-        </div>
-      </section>
-
-      {/* Stats bar */}
-      <section className="bg-[#0A2540] py-14 px-5">
-        <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
-          {stats.map((s, i) => (
-            <FadeIn key={s.label} delay={i * 0.07}>
-              <div className="text-center">
-                <p className="text-3xl font-bold text-white mb-1">{s.value}</p>
-                <p className="text-sm text-white/55">{s.label}</p>
-              </div>
-            </FadeIn>
-          ))}
         </div>
       </section>
 

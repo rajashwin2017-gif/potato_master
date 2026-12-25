@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-bebas);
+  --font-sans: var(--font-brand);
+  --font-display: var(--font-brand);
   --color-brand: #E02020;
   --color-brand-dark: #B51515;
   --color-brand-light: #F03535;
@@ -21,10 +21,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Global heading font */
-h1, h2, h3 {
-  font-family: var(--font-display, 'Bebas Neue', Arial, sans-serif);
-  text-transform: uppercase;
+@layer base {
+  h1, h2, h3 { font-weight: 700; }
 }
 
 /* Floating animation */
