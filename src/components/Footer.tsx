@@ -1,134 +1,51 @@
-"use client"
-
 import Link from "next/link"
-import { motion, useInView } from "motion/react"
-import { useRef } from "react"
-import { ArrowRight } from "lucide-react"
+import { DemoButton } from "@/components/ui"
+import { site } from "@/lib/site"
 
-function LineReveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.5 })
-  return (
-    <div ref={ref} style={{ overflow: "hidden", display: "block" }}>
-      <motion.div
-        initial={{ y: "105%" }}
-        animate={inView ? { y: 0 } : {}}
-        transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
-      >
-        {children}
-      </motion.div>
-    </div>
-  )
-}
-
-function WordmarkReveal() {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.1 })
-  const style: React.CSSProperties = {
-    fontSize: "clamp(2.5rem, 20vw, 38rem)",
-    letterSpacing: "-0.01em",
-    whiteSpace: "nowrap",
-    textAlign: "center",
-    width: "100%",
-  }
-  return (
-    <div ref={ref} style={{ width: "100%", overflow: "hidden" }}>
-      <p className="text-white font-display leading-[0.88] uppercase" style={style}>
-        <span style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom" }}>
-          <motion.span
-            style={{ display: "inline-block" }}
-            initial={{ y: "110%" }}
-            animate={inView ? { y: 0 } : {}}
-            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-          >
-            Potato
-          </motion.span>
-        </span>
-        {" "}
-        <span style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom" }}>
-          <motion.span
-            style={{ display: "inline-block" }}
-            initial={{ y: "110%" }}
-            animate={inView ? { y: 0 } : {}}
-            transition={{ duration: 1.5, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          >
-            Master
-          </motion.span>
-        </span>
-      </p>
-    </div>
-  )
-}
-
-const navLinks = [
-  { href: "/product",  label: "Product" },
-  { href: "/features", label: "Features" },
-  { href: "/pricing",  label: "Pricing" },
-  { href: "/contact",  label: "Contact" },
+const groups = [
+  { title: "Product", links: [["How it works", "/product"], ["Features", "/features"], ["Compliance", "/compliance"], ["Pricing", "/pricing"], ["Roadmap", "/product-roadmap"]] },
+  { title: "Company", links: [["About", "/about"], ["Guides", "/blog"], ["Contact", "/contact"], ["Sign in", "/sign-in"]] },
 ]
 
 export default function Footer() {
   return (
-    <footer className="bg-black text-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 pt-10 sm:pt-14">
-
-        {/* Tagline */}
-        <div
-          className="text-white leading-[1.05] mb-5"
-          style={{
-            fontFamily: "var(--font-brand)",
-            fontWeight: 500,
-            fontSize: "clamp(1.8rem, 4.5vw, 4rem)",
-          }}
-        >
-          <LineReveal>Let&apos;s get you</LineReveal>
-          <LineReveal delay={0.08}>compliant.</LineReveal>
-        </div>
-
-        {/* CTAs + nav */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-8 sm:mb-12">
-          <motion.div
-            className="flex items-center gap-3 flex-wrap"
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Link
-              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/25 hover:bg-white hover:text-black text-white text-sm font-semibold px-6 py-3 rounded-full transition-all duration-300"
-            >
-              Book a 30-minute demo <ArrowRight size={13} />
-            </Link>
-          </motion.div>
-
-          <motion.nav
-            className="flex flex-col items-start sm:items-end gap-2"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-          >
-            {navLinks.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="text-sm text-white/35 hover:text-white transition-colors"
-              >
-                {l.label}
-              </Link>
+    <footer className="on-dark overflow-hidden bg-zinc-950 text-white">
+      <div className="px-5 pt-20 sm:pt-28">
+        <div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-[1fr_auto] md:gap-24">
+          <div>
+            <p className="text-5xl leading-none font-extrabold tracking-[-0.02em] sm:text-7xl">Let&apos;s get you compliant.</p>
+            <div data-demo-cta className="mt-10 w-fit">
+              <DemoButton className="hover:bg-brand" />
+            </div>
+          </div>
+          <nav aria-label="Footer" className="flex gap-16 sm:gap-20">
+            {groups.map((g) => (
+              <div key={g.title}>
+                <h2 className="font-bold">{g.title}</h2>
+                <ul className="mt-2">
+                  {g.links.map(([label, href]) => (
+                    <li key={href}>
+                      <Link href={href} className="inline-block py-1.5 text-zinc-400 transition-colors hover:text-white">{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </motion.nav>
+          </nav>
         </div>
       </div>
 
-      {/* Full-width wordmark - word-by-word reveal */}
-      <WordmarkReveal />
+      <p aria-hidden className="mt-16 text-center text-[13.9vw] leading-[0.95] font-extrabold tracking-[-0.025em] whitespace-nowrap text-brand select-none sm:mt-24">
+        Potato Master
+      </p>
 
-      {/* Bottom bar */}
-      <div className="border-t border-white/[0.07] px-6 sm:px-12 py-4 mt-2 flex flex-col sm:flex-row items-center justify-between gap-2">
-        <p className="text-xs text-white/25">© {new Date().getFullYear()} Potato Master Ltd. All rights reserved.</p>
-        <p className="text-xs text-white/25">Built for UK food businesses</p>
+      <div className="border-t border-white/15 px-5">
+        <div className="mx-auto flex max-w-6xl flex-col gap-x-8 gap-y-2 py-6 text-sm text-zinc-400 sm:flex-row sm:items-center">
+          <p className="sm:mr-auto">© {new Date().getFullYear()} Potato Master Ltd. Built for UK food businesses.</p>
+          <a href={`mailto:${site.email}`} className="py-1 transition-colors hover:text-white">{site.email}</a>
+          <Link href="/privacy" className="py-1 transition-colors hover:text-white">Privacy</Link>
+          <Link href="/terms" className="py-1 transition-colors hover:text-white">Terms</Link>
+        </div>
       </div>
     </footer>
   )

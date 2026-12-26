@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Potato Master website
 
-## Getting Started
-
-First, run the development server:
+Marketing site for Potato Master, food safety software for UK restaurant groups. Next.js 16 (App Router), TypeScript and Tailwind CSS v4. Every page is prerendered.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Both are optional, but set the first one before going live. Changes need a redeploy.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Name | What it does |
+| --- | --- |
+| `ENQUIRY_WEBHOOK_URL` | Where the contact form posts enquiries, as JSON: `name`, `email`, `business`, `subject`, `message`. A Formspree, Zapier or Make URL works. Without it, visitors are asked to send their message by email instead. |
+| `NEXT_PUBLIC_APP_URL` | The product's sign-in address. Without it, `/sign-in` tells customers how to get their link. |
 
-## Learn More
+## Where things are
 
-To learn more about Next.js, take a look at the following resources:
+| To change | Edit |
+| --- | --- |
+| Prices, plan features, comparison table | `src/lib/pricing.ts` |
+| Site URL, contact email, demo link | `src/lib/site.ts` |
+| Guides | `src/content/articles.tsx` for the text, `src/lib/articles.ts` for titles and review dates |
+| Dishes on the example labels | `src/lib/dishes.ts` |
+| Homepage demos | `src/components/demos/` |
+| Example data on the features and product pages | `src/components/ProductPanels.tsx`, `src/app/product/page.tsx` |
+| Colours, motion, article styles | `src/app/globals.css` |
+| Team members, customer quotes | `team` in `src/app/about/page.tsx`, `reviews` in `src/app/page.tsx`. Each section stays hidden while its list is empty. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The share image is `public/og.png` (1200 x 630).
