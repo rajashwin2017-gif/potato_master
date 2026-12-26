@@ -1,191 +1,78 @@
-"use client"
+import { PageHero, SectionTitle } from "@/components/ui"
+import { pageMeta } from "@/lib/site"
 
-import Link from "next/link"
-import { ArrowRight, Zap, Eye, Cpu, Globe } from "lucide-react"
-import { FadeIn } from "@/components/FadeIn"
+export const metadata = pageMeta({
+  title: "About",
+  description: "Why we built Potato Master: food safety software made for UK restaurant groups, by people who were tired of clipboards.",
+  path: "/about",
+})
 
-const team = [
-  {
-    initials: "AJ",
-    name: "Alex Johnson",
-    role: "CEO & Co-founder",
-    bio: "Former restaurant operator. 8 years running food businesses and living the compliance problem.",
-  },
-  {
-    initials: "SR",
-    name: "Sam Richards",
-    role: "CTO & Co-founder",
-    bio: "Engineer with IoT and hardware integration background. Previously built sensor systems for food manufacturing.",
-  },
-  {
-    initials: "ML",
-    name: "Morgan Lee",
-    role: "Head of Customer Success",
-    bio: "Environmental health practitioner turned ops lead. Helps groups stay ahead of inspections.",
-  },
-]
+// Real people only. The section stays hidden while this is empty.
+const team: { name: string; role: string; bio: string }[] = []
 
-const values = [
-  { icon: Zap, title: "Always inspection-ready", body: "Compliance is a continuous state of the platform, not a pre-inspection exercise." },
-  { icon: Eye, title: "Visibility without presence", body: "Know the state of every kitchen without being in any of them." },
-  { icon: Cpu, title: "Hardware first", body: "BLE sensors and label printers are core product, not integrations bolted on." },
-  { icon: Globe, title: "UK-compliance depth", body: "Built around HACCP, EHO workflows, and Natasha's Law - not a generic task runner." },
-]
-
-const faqs = [
-  {
-    q: "Why \"Potato Master\"?",
-    a: "Potatoes sit at the intersection of allergens, temperature control, and prep labelling. Food safety doesn't need to take itself too seriously.",
-  },
-  {
-    q: "Who is this built for?",
-    a: "UK multi-site restaurant groups - owners and ops managers who need real-time compliance visibility without enterprise complexity.",
-  },
-  {
-    q: "Are you UK-only?",
-    a: "Yes, deliberately. UK food law has specific requirements - HACCP, EHO, Natasha's Law - that we're built for, not adapted from elsewhere.",
-  },
+const principles = [
+  { title: "Always inspection-ready", body: "Compliance is how the kitchen runs every day, not a scramble before a visit." },
+  { title: "Visibility without presence", body: "You should know the state of every kitchen without being in any of them." },
+  { title: "No friction for staff", body: "PIN in, task done, PIN out. Kitchens are busy enough." },
+  { title: "Hardware first", body: "Sensors and label printers are part of the product, not something bolted on later." },
+  { title: "UK depth over breadth", body: "HACCP, EHO visits and Natasha's Law, done properly, before anything else." },
 ]
 
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="bg-white py-20 px-5 border-b border-[#0A2540]/[0.07]">
-        <div className="max-w-3xl mx-auto text-center">
-          <FadeIn>
-            <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-4">About Potato Master</p>
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#0A2540] tracking-tight leading-tight mb-5">
-              Built because the problem
-              <br className="hidden md:block" /> was too obvious to ignore.
-            </h1>
-            <p className="text-lg text-[#0A2540]/60 leading-relaxed max-w-2xl mx-auto">
-              UK restaurants managed compliance with clipboards. Inspections were events to survive. We built the fix.
-            </p>
-          </FadeIn>
+      <PageHero title="Built because the problem was too obvious to ignore." intro="UK restaurants ran food safety on clipboards. So we built the fix." />
+
+      <section className="px-5 py-20 sm:py-28">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <SectionTitle>We ran restaurants. We hated the paperwork.</SectionTitle>
+          <div className="space-y-5 text-xl leading-relaxed text-zinc-700">
+            <p>Running a UK restaurant group meant spending far too much time on compliance, and still not being sure we were compliant.</p>
+            <p>Temperature logs were filled in from memory. Allergen matrices lived in spreadsheets nobody maintained. Getting ready for an EHO was a frantic week of digging out records.</p>
+            <p>The software we found was either a generic task list with a compliance label on it, or an enterprise system built for factories. Nothing fitted a restaurant group.</p>
+            <p>So we built Potato Master from scratch, around UK food law and the way kitchens really work.</p>
+          </div>
         </div>
       </section>
 
-      {/* Origin story */}
-      <section className="bg-white py-24 px-5">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-start">
-          <FadeIn>
-            <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-4">Our story</p>
-            <h2 className="text-3xl font-bold text-[#0A2540] tracking-tight leading-snug mb-6">
-              We ran restaurants. We hated the paperwork. So we fixed it.
-            </h2>
-            <div className="space-y-4 text-[#0A2540]/60 leading-relaxed text-sm">
-              <p>Running a UK restaurant group meant disproportionate time on compliance - and still not being confident you were actually compliant.</p>
-              <p>Temperature logs filled from memory. Allergen matrices in spreadsheets nobody maintained. EHO prep was a frantic week of digging out records.</p>
-              <p>We found generic task tools with compliance labels, or enterprise systems built for manufacturers. Nothing for the 10–50 location restaurant group.</p>
-              <p>So we built Potato Master - from scratch, around UK food law and real restaurant workflows.</p>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.1}>
-            <div className="space-y-4">
-              {faqs.map((item) => (
-                <div key={item.q} className="bg-[#F8FAFC] rounded-2xl p-6 border border-[#0A2540]/[0.07]">
-                  <p className="font-semibold text-[#0A2540] mb-2 text-sm">{item.q}</p>
-                  <p className="text-sm text-[#0A2540]/60 leading-relaxed">{item.a}</p>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Mission + Vision */}
-      <section className="bg-[#F8FAFC] py-24 px-5">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
-          {[
-            {
-              tag: "Mission",
-              headline: "Make UK food businesses continuously inspection-ready - not just on the day someone remembers to check.",
-              body: "Compliance should be the permanent, automatic state of every kitchen - not a periodic event.",
-            },
-            {
-              tag: "Vision",
-              headline: "A UK food industry where no business fails an EHO inspection for a problem that software could have prevented.",
-              body: "Most failures aren't wilful - they're the result of manual limits. Remove those limits and the failures go with them.",
-            },
-          ].map((card, i) => (
-            <FadeIn key={card.tag} delay={i * 0.08}>
-              <div className="bg-white rounded-2xl p-8 border border-[#0A2540]/[0.07] h-full" style={{ boxShadow: "var(--shadow-sm)" }}>
-                <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-4">{card.tag}</p>
-                <h2 className="text-xl font-bold text-[#0A2540] tracking-tight mb-4 leading-snug">{card.headline}</h2>
-                <p className="text-sm text-[#0A2540]/60 leading-relaxed">{card.body}</p>
+      <section className="bg-zinc-100 px-5 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <SectionTitle>What we hold ourselves to.</SectionTitle>
+          <dl className="mt-12 border-t-2 border-zinc-900">
+            {principles.map((p) => (
+              <div key={p.title} className="grid gap-x-12 gap-y-1 border-b border-zinc-300 py-7 md:grid-cols-2">
+                <dt className="text-2xl font-bold sm:text-3xl">{p.title}</dt>
+                <dd className="text-lg leading-relaxed text-zinc-600">{p.body}</dd>
               </div>
-            </FadeIn>
-          ))}
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="bg-white py-24 px-5">
-        <div className="max-w-5xl mx-auto">
-          <FadeIn className="text-center mb-14">
-            <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-3">The team</p>
-            <h2 className="text-3xl font-bold text-[#0A2540] tracking-tight">Small team. Deep focus.</h2>
-          </FadeIn>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {team.map((member, i) => (
-              <FadeIn key={member.name} delay={i * 0.08}>
-                <div className="bg-[#F8FAFC] rounded-2xl p-7 border border-[#0A2540]/[0.07] h-full">
-                  <div className="w-12 h-12 rounded-xl bg-[#E02020] text-white font-bold text-sm flex items-center justify-center mb-4 shadow-md shadow-[#E02020]/25">
-                    {member.initials}
-                  </div>
-                  <p className="font-semibold text-[#0A2540] text-[15px] mb-0.5">{member.name}</p>
-                  <p className="text-xs text-[#E02020] font-semibold mb-3">{member.role}</p>
-                  <p className="text-sm text-[#0A2540]/60 leading-relaxed">{member.bio}</p>
-                </div>
-              </FadeIn>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="bg-[#F8FAFC] py-24 px-5">
-        <div className="max-w-5xl mx-auto">
-          <FadeIn className="text-center mb-14">
-            <p className="text-[#E02020] text-xs font-semibold uppercase tracking-widest mb-3">How we build</p>
-            <h2 className="text-3xl font-bold text-[#0A2540] tracking-tight">Principles, not features.</h2>
-          </FadeIn>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {values.map(({ icon: Icon, title, body }, i) => (
-              <FadeIn key={title} delay={i * 0.07}>
-                <div className="bg-white rounded-2xl p-6 border border-[#0A2540]/[0.07] h-full" style={{ boxShadow: "var(--shadow-sm)" }}>
-                  <div className="w-10 h-10 rounded-xl bg-[#E02020]/10 text-[#E02020] flex items-center justify-center mb-4">
-                    <Icon size={18} />
-                  </div>
-                  <h3 className="font-semibold text-[#0A2540] mb-2 text-sm leading-snug">{title}</h3>
-                  <p className="text-xs text-[#0A2540]/55 leading-relaxed">{body}</p>
-                </div>
-              </FadeIn>
-            ))}
+      {team.length > 0 && (
+        <section className="px-5 pt-20 sm:pt-28">
+          <div className="mx-auto max-w-6xl">
+            <SectionTitle>The team.</SectionTitle>
+            <ul className="mt-12 grid gap-10 md:grid-cols-3">
+              {team.map((m) => (
+                <li key={m.name}>
+                  <h3 className="text-2xl font-bold">{m.name}</h3>
+                  <p className="font-semibold text-brand">{m.role}</p>
+                  <p className="mt-2 text-lg leading-relaxed text-zinc-600">{m.bio}</p>
+                </li>
+              ))}
+            </ul>
           </div>
+        </section>
+      )}
+
+      <section className="px-5 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <SectionTitle>Why &ldquo;Potato Master&rdquo;?</SectionTitle>
+          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-zinc-700">
+            Because the potato is in every kitchen, and it still needs storing, prepping, labelling and cooking properly. And because food safety is serious enough already.
+          </p>
         </div>
-      </section>
-
-      {/* CTA */}
-      <section className="bg-[#0A2540] py-24 px-5 text-center">
-        <FadeIn>
-          <div className="max-w-xl mx-auto">
-            <h2 className="text-3xl font-bold text-white mb-4 tracking-tight">Come and see what we&apos;ve built.</h2>
-            <p className="text-white/55 mb-8 leading-relaxed text-sm">
-              A short demo tailored to your group - your locations, your workflows, no generic slide deck.
-            </p>
-            <Link
-              href="https://calendly.com/ashwinrajpro/30min" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#E02020] hover:bg-[#B51515] text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-[#E02020]/30"
-            >
-              Book a demo <ArrowRight size={14} />
-            </Link>
-          </div>
-        </FadeIn>
       </section>
     </>
   )
