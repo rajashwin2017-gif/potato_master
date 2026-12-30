@@ -15,7 +15,7 @@ export default function TermsPage() {
       <div className="prose-pm mt-10">
         <p>
           These Terms of Service govern your use of the Potato Master website and compliance
-          platform operated by Potato Master Ltd (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;), a company registered in
+          platform operated by MASTEROPS TECHNOLOGIES LTD (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;), a company registered in
           England and Wales.
         </p>
         <h2>Use of the platform</h2>
@@ -32,7 +32,7 @@ export default function TermsPage() {
         </p>
         <h2>Limitation of liability</h2>
         <p>
-          Potato Master Ltd shall not be liable for any indirect, incidental, or consequential
+          MASTEROPS TECHNOLOGIES LTD shall not be liable for any indirect, incidental, or consequential
           damages arising from your use of the platform. Our total liability shall not exceed the
           fees paid in the preceding three months.
         </p>

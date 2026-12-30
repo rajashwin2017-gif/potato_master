@@ -41,7 +41,7 @@ export default function Footer() {
 
       <div className="border-t border-white/15 px-5">
         <div className="mx-auto flex max-w-6xl flex-col gap-x-8 gap-y-2 py-6 text-sm text-zinc-400 sm:flex-row sm:items-center">
-          <p className="sm:mr-auto">© {new Date().getFullYear()} Potato Master Ltd. Built for UK food businesses.</p>
+          <p className="sm:mr-auto">© {new Date().getFullYear()} MASTEROPS TECHNOLOGIES LTD. Built for UK food businesses.</p>
           <a href={`mailto:${site.email}`} className="py-1 transition-colors hover:text-white">{site.email}</a>
           <Link href="/privacy" className="py-1 transition-colors hover:text-white">Privacy</Link>
           <Link href="/terms" className="py-1 transition-colors hover:text-white">Terms</Link>
